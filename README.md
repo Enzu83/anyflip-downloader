@@ -55,6 +55,14 @@ anyflip-downloader -pages-offset 73 <url to book>
 
 This resumes at page 73, skipping pages 1–72. If you set `-temp-download-folder` on the first run, provide the same folder on the retry. The folder is removed after a successful conversion unless `-keep-download-folder` is set.
 
+### Download images only
+
+Use `-no-pdf` to download the page images without building a PDF. The images stay in the download folder.
+
+```shell
+anyflip-downloader -no-pdf <url to book>
+```
+
 ### Set title manually
 
 If you do not want to use the book title from anyflip, you can change it using the `-title` flag.

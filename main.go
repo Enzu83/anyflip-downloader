@@ -23,6 +23,7 @@ var title string
 var tempDownloadFolder string
 var insecure bool
 var keepDownloadFolder bool
+var noPDF bool
 var pagesOffset int
 var donwloadThreads int
 var downloadRetries int
@@ -49,6 +50,7 @@ func init() {
 	flag.StringVar(&title, "title", "", "Specifies the name of the generated PDF document (uses book title if not specified)")
 	flag.BoolVar(&insecure, "insecure", false, "Skip certificate validation")
 	flag.BoolVar(&keepDownloadFolder, "keep-download-folder", false, "Keep the temporary download folder instead of deleting it after completion")
+	flag.BoolVar(&noPDF, "no-pdf", false, "Only download the page images, skip PDF creation (implies -keep-download-folder)")
 	flag.IntVar(&pagesOffset, "pages-offset", 0, "1-based page number to resume from (0 starts at page 1)")
 	flag.IntVar(&donwloadThreads, "threads", 1, "Number of parallel download processes")
 	flag.IntVar(&downloadRetries, "retries", 1, "Number of download retries")
@@ -108,6 +110,12 @@ func run() {
 	)
 	if err != nil {
 		log.Fatal(err)
+	}
+	if noPDF {
+		fmt.Println("Skipping PDF creation")
+		fmt.Printf("Images saved in %s\n", tempDownloadFolder)
+		fmt.Println("Done")
+		return
 	}
 	fmt.Println("Converting to pdf")
 	err = createPDF(outputFile, tempDownloadFolder, int(chunkSize))
